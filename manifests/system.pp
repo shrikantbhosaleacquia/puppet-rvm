@@ -29,12 +29,7 @@ class rvm::system (
   if $manage_wget {
     stdlib::ensure_packages(['wget'])
   }
-  if $include_gnupg {
-    include gnupg
-    $dep = Class['gnupg']
-  } else {
-    $dep = undef
-  }
+  
   $signing_keys.each |Hash[String[1], String[1]] $key| {
     gnupg_key { $key['id']:
       ensure     => 'present',
